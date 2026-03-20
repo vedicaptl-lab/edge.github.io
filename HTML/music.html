@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listen Now - EDGE MUSIC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="edge.css">
+    <style>
+        /* ── Listen Now Page ── */
+        .listen-hero {
+            text-align: center;
+            padding: 60px 20px 20px;
+        }
+
+        .listen-hero h1 {
+            font-size: clamp(2rem, 6vw, 3.8rem);
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #b92b27, #6a00ff, #b300ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .listen-hero p {
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ── Songs Grid ── */
+        .songs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 40px auto 80px;
+            padding: 0 30px;
+        }
+
+        /* ── Individual Song Card ── */
+        .song-item {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 18px 18px 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .song-item:hover {
+            transform: translateY(-8px) scale(1.03);
+            background: rgba(106, 0, 255, 0.12);
+            box-shadow: 0 16px 40px rgba(106, 0, 255, 0.25), 0 0 0 1px rgba(179, 0, 255, 0.2);
+        }
+
+        .song-item img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            transition: transform 0.35s ease;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .song-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .song-item .song-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.3px;
+        }
+
+        .song-item .play-icon {
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: rgba(179, 0, 255, 0.7);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Staggered animation delays */
+        .song-item:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .song-item:nth-child(2) {
+            animation-delay: 0.10s;
+        }
+
+        .song-item:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .song-item:nth-child(4) {
+            animation-delay: 0.20s;
+        }
+
+        .song-item:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+
+        .song-item:nth-child(6) {
+            animation-delay: 0.30s;
+        }
+
+        .song-item:nth-child(7) {
+            animation-delay: 0.35s;
+        }
+
+        .song-item:nth-child(8) {
+            animation-delay: 0.40s;
+        }
+
+        .song-item:nth-child(9) {
+            animation-delay: 0.45s;
+        }
+
+        .song-item:nth-child(10) {
+            animation-delay: 0.50s;
+        }
+
+        .song-item:nth-child(11) {
+            animation-delay: 0.55s;
+        }
+
+        .song-item:nth-child(12) {
+            animation-delay: 0.60s;
+        }
+
+        .song-item:nth-child(13) {
+            animation-delay: 0.65s;
+        }
+
+        .song-item:nth-child(14) {
+            animation-delay: 0.70s;
+        }
+
+        .song-item:nth-child(15) {
+            animation-delay: 0.75s;
+        }
+
+        .song-item:nth-child(16) {
+            animation-delay: 0.80s;
+        }
+
+        .song-item:nth-child(17) {
+            animation-delay: 0.85s;
+        }
+
+        .song-item:nth-child(18) {
+            animation-delay: 0.90s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Back Button ── */
+        .back-btn-container {
+            text-align: center;
+            padding: 30px 20px 0;
+        }
+
+        .back-btn {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .back-btn:hover {
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 480px) {
+            .songs-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+                padding: 0 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Back Button -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← Back to Home</a>
+    </div>
+
+    <!-- Page Hero -->
+    <div class="listen-hero">
+        <h1>Listen Now</h1>
+        <p>All tracks · Click to stream</p>
+    </div>
+
+    <!-- Songs Grid -->
+    <main>
+        <div class="songs-grid">
+
+            <a href="https://youtu.be/IvBoSh1FTkw?si=EGL0rWd8-Z53aqfe" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="naasamajh.jpg.jpeg" alt="Naa Samajh Cover">
+                <span class="song-title">Naa Samajh feat Derick</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/kPUJYUhRQ0o?si=SPJFVksBid8g8hxV" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="ShayadNaa.jpg.jpeg" alt="Shayad Naa Cover">
+                <span class="song-title">Shayad Naa</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/P0bT-ijmef4?si=uS_W61HaOAIEWbzG" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Perfect.jpg.jpeg" alt="Perfect Cover">
+                <span class="song-title">Perfect</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/P0bT-ijmef4?si=uS_W61HaOAIEWbzG" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Aadatse.jpg.jpeg" alt="Aadat Se Cover">
+                <span class="song-title">Aadat Se</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/-zUTltVc4D8?si=oA7euaejWa1jCxt9" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Kaise.jpg.jpeg" alt="Kaise Cover">
+                <span class="song-title">Kaise</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/WQaVKYGs5iQ?si=5QAdegtVItXhybW_" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Bishanna.jpg.jpeg" alt="Bishanna Cover">
+                <span class="song-title">Bishanna</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/6APXJ9IGrTQ?si=3Ggkt4p_8IcM4S7t" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Ekla.jpg.jpeg" alt="Ekla Cover">
+                <span class="song-title">Ekla</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/tIdAFlSS0oE?si=lJ7_VBlAEvdc2iFP" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Nasha.jpg.jpeg" alt="Nasha Cover">
+                <span class="song-title">Nasha</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/Gf-rG2EFImw?si=Lrvld3LNuJ2QWNqn" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Thehra.jpg.jpeg" alt="Thehra Cover">
+                <span class="song-title">Thehra</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/oWgpRfUYrdg?si=uS_2et4pLg8TSNMu" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Shemovedon.jpg.jpeg" alt="She Moved On Cover">
+                <span class="song-title">She Moved On</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/3XkeqNhaAe8?si=UnBrejXceBRVUxQo" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Kuasha.jpg.jpeg" alt="Kuasha Cover">
+                <span class="song-title">Kuasha</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/xtPAPjiIZ0Q?si=bpKRfG48e5_b3uWK" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Jaana.jpg.jpeg" alt="Jaana Cover">
+                <span class="song-title">Jaana</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/q1h792B_ux8?si=vqqvX3F8573aosXF" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Thatsyouonly.jpg.jpeg" alt="That's You Only Cover">
+                <span class="song-title">That's You Only</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/4bms8ZaLSoE?si=-VM_AOxe6siEUgQi" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Kyon.jpg.jpeg" alt="Kyon Cover">
+                <span class="song-title">Kyon</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/BGPlTUjlYFE?si=aOrZIj7WacUzIFqf" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Agartum.jpg.jpeg" alt="Agar Tum Cover">
+                <span class="song-title">Agar Tum</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/nwEQXBVSzIY?si=eo95BGmH6cfPnfiD" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Main.jpg.jpeg" alt="Main Cover">
+                <span class="song-title">Main</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/M-K1tVccO74?si=ZEOfH0a5BtXD0ZFe" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="merirahonmein.jpg.jpeg" alt="Meri Rahon Mein Cover">
+                <span class="song-title">Meri Rahon Mein</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/M-K1tVccO74?si=ZEOfH0a5BtXD0ZFe" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="Aamilo.jpg.jpeg" alt="Aa Milo Cover">
+                <span class="song-title">Aa Milo</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+            <a href="https://youtu.be/uQfNWyOg4Dc?si=tBYkXLttSKVSsYH8" target="_blank" rel="noopener noreferrer"
+                class="song-item">
+                <img src="tuhee.jpg.jpeg" alt="Tu Hee Cover">
+                <span class="song-title">Tu Hee</span>
+                <span class="play-icon">▶ Play</span>
+            </a>
+
+        </div>
+    </main>
+
+</body>
+
+</html>
